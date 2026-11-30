@@ -24,7 +24,10 @@ public class EX7 {
 //        }
 //        System.out.println(str3.contains(str2));
 
-        System.out.println(function8("9712504730464"));
+      //  System.out.println(function8("9712504730464"));
+        System.out.println(function15("kkk"));
+        String result = function15("b fvhb  fvnjfnv");
+        System.out.println(result);
     }
 //
 //    תרגיל 8:
@@ -187,8 +190,42 @@ public static boolean function14(String str){
         }
         return false;
 }
+//
+//    תרגיל 15:
+//    כתבו פונקציה המקבלת מחרוזת,
+//    ומחזירה מחרוזת חדשה המכילה את האות הראשונה בכל מילה במחרוזת המקורית. כמו כן,
+//    במחרוזת המוחזרת כל אות יכולה להופיע לכל היותר פעם אחת.
+//            לדוגמה:
+//    עבור המחרוזת Hello from Java תוחזר המחרוזת HfJ
+//    עבור המחרוזת I want it, I got it תוחזר המחרוזת Iwg
 
+    public static String function15(String str){
+     //Hello from Java
+        //רווח מפריד בין מילה למילה
+     //מתי לוקחים תו , מתי משרשרים אותו
+        //1) אם זה האות הראשונה במילה (לפניה צריך להיות רווח או שזה המילה הראשונה)
+        //* המילה הראשונה זה i=0
+        //* עבור שאר המילים לפני התו היה רווח
+        //2)רק אם לא לקחתי את התו הזה כבר אני אקח אותו ()
+        //*אם התו מוכל במה שלקחנו - הוא כבר קיים
+        //3)אותיות גדולות וקטנות
+      String firstCharInWords ="";
+      if (!str.isEmpty()){ //str.length()>0
+          firstCharInWords+=str.charAt(0);
+      }
+      //I want it, I got it
+      for (int i=1;i<str.length();i++){
+          String current = str.charAt(i)+"";
+          current =current.toUpperCase();
 
+          if (str.charAt(i)!=' ' &&str.charAt(i-1)==' '){
+              if (!firstCharInWords.contains(current)){
+                  firstCharInWords+=current;
+              }
+          }
+      }
+      return firstCharInWords;
+    }
 
 
 
