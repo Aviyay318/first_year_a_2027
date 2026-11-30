@@ -227,7 +227,34 @@ public static boolean function14(String str){
       return firstCharInWords;
     }
 
+//יש לכתוב פונקציה שמקבלת 2 מחרוזת ותו נוסף 
+// והיא צריכה להחזיר את אורך המחרוזת שהתו מופיע בה הכי הרבה פעמים
+//במידה ומופיע כמות זהה יש להחזיר -1
+    //לדוגמא 
+    //str1: "abvfbbbsbbbbbb" str2:"mjnjcnbbbjkbb" char ='b' 
+    //הפונקציה תחזיר 14
+    //abvfbbbsbbbbbb כי במחרוזת 
+
+    public static int function2(String str1,String str2,char myChar){
+      int countStr1 = countOfCharInStr(str1,myChar);
+      int countStr2 = countOfCharInStr(str2,myChar);
+      if (countStr1 > countStr2){
+          return str1.length();
+      } else if (countStr1 < countStr2) {
+          return str2.length();
+      }else {
+          return -1;
+      }
+    }
 
 
-
+    public static int countOfCharInStr(String str, char myChar){
+        int count =0;
+        for (int i = 0; i < str.length(); i++) {
+            if (str.charAt(i)==myChar){
+                count++;
+            }
+        }
+        return count;
+    }
 }
