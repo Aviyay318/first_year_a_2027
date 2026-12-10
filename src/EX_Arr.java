@@ -281,7 +281,7 @@ public static int [] function14(int number){
             array[i] = number%10;
             number/=10;
         }
-        return array:
+        return array;
 }
 
 
