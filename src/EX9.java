@@ -104,4 +104,36 @@ public class EX9 {
         }
         return theLongestWord;
     }
+
+    //        כתבו פונקציה המקבלת מחרוזת ומערך של תווים,
+//        ומחזירה את התו מהמערך שמופיע הכי הרבה פעמים במחרוזת.
+//        אם יש שני תווים שמופיעים אותו מספר פעמים,
+//        יש להחזיר את הראשון מביניהם שמופיע במערך.
+//        יש להתייחס לאותיות גדולות וקטנות באנגלית באותו האופן, כלומר a ו-A ייספרו יחדיו.
+//        ניקח כדוגמה את הקלט הבא:
+//        המחרוזת: I want it, I got it
+//        ומערך התווים שמועבר הוא
+//        הערך שיחזור הוא I, שמופיע 4 פעמים במחרוזת, ונמצא לפני T במערך.
+    public static char theMostCommonChar(String str ,char [] chArray){
+     //I want it, I got it
+     //{'I','A','T','C','N'}
+     int max = 0;
+     char maxChar=chArray[0];
+     str= str.toUpperCase();
+     //I WANT IT I GOT IT
+        for (int i = 0; i < chArray.length; i++) {
+            char current = Character.toUpperCase(chArray[i]); //I
+            int count = 0;
+            for (int j = 0; j <str.length() ; j++) {
+                if (current==str.charAt(j)){
+                    count++;
+                }
+            } //4
+            if (count > max){ //>=
+                max = count;
+                maxChar = chArray[i];
+            }
+        }
+      return maxChar;
+    }
 }
