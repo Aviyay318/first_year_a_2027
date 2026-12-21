@@ -78,4 +78,9 @@ public String getAuthor(){
         }
         return false;
     }
+
+    public String toString(){
+        return "barcode: " + this.barcode + " , name: "
+                + this.name + " , pages: "+ this.pages + " , author: " + this.author;
+    }
 }

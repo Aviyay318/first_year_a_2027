@@ -29,6 +29,16 @@ public class E10 {
         Book book = book1;
         System.out.println(book.getName());
         book.setPages(300);
+
+        Library library1 = new Library("library1");
+        System.out.println(library1);
+        Book [] books = new Book[5];
+        books[0] = book1;
+        books[1] = book2;
+        books[2] = book3;
+        Library library2 = new Library("library2" , books);
+        System.out.println(library2);
+        library2.printBooks();
     }
 
 }
