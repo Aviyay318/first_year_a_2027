@@ -27,7 +27,30 @@ public class Library {
        this.books = tempBooks;
     }
     //כתבו מתודה שמקבלת אינדקס (מיקום של ספר) ומסירה אותו מהספרייה
+    //[book1 , book2, book3...]
+    public void removeBook(int index){
+        //לבדוק שקיבלנו אינדקס תקין
+        //0 - len - 1
+        if (index >= 0 && index<=this.books.length-1){
+            //ניצור מערך בגודל len-1
+            Book [] tempBooks = new Book[this.books.length-1];
 
+            //להעביר את כל האיברים מהערך הישן למערך החדש
+            //חוץ מהיאבר במיקום האינדקס
+            int tempIndex = 0;
+            for (int i = 0; i < this.books.length; i++) {
+                if (i!=index){
+                    tempBooks[tempIndex] = this.books[i];
+                    tempIndex++;
+                }
+            }
+            //לשים את המערך החדש בתוך הישן
+            this.books = tempBooks;
+
+        }
+
+
+    }
 
     //מתודה שמחזירה את כמות הספרים בספרייה
     public int amountOfBooks(){
@@ -40,6 +63,8 @@ public class Library {
             System.out.println(this.books[i]);
         }
     }
+
+    //מתודה שמקבלת שם של סופר ומחזירה את רשימת הספרים של הספרים שכתב הסופר
 
    public String toString(){
         return "name: " + name + " ,amount of books: " + this.books.length;

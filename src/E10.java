@@ -45,6 +45,12 @@ public class E10 {
         System.out.println("library2 : ");
         System.out.println(library2);
         library2.printBooks();
+
+        System.out.println("-------------");
+        library2.removeBook(1);
+        System.out.println(library2);
+        library2.printBooks();
+
     }
 
 }
