@@ -39,6 +39,12 @@ public class E10 {
         Library library2 = new Library("library2" , books);
         System.out.println(library2);
         library2.printBooks();
+
+        Book book4 = new Book("1234","book4" ,"aaa",400);
+        library2.addBook(book4);
+        System.out.println("library2 : ");
+        System.out.println(library2);
+        library2.printBooks();
     }
 
 }
