@@ -30,6 +30,10 @@ public class E10 {
         System.out.println(book.getName());
         book.setPages(300);
 
+        book1.setAuthor("aaa");
+        book2.setAuthor("abc");
+        book3.setAuthor("aaa");
+
         Library library1 = new Library("library1");
         System.out.println(library1);
         Book [] books = new Book[5];
@@ -46,11 +50,17 @@ public class E10 {
         System.out.println(library2);
         library2.printBooks();
 
-        System.out.println("-------------");
-        library2.removeBook(1);
-        System.out.println(library2);
-        library2.printBooks();
 
+//        System.out.println("-------------");
+//        library2.removeBook(1);
+//        System.out.println(library2);
+//        library2.printBooks();
+
+        System.out.println("----------------");
+        Book[] authorBooks = library2.booksByAuthor("aaa");
+        for (int i=0; i<authorBooks.length;i++){
+            System.out.println(authorBooks[i]);
+        }
     }
 
 }

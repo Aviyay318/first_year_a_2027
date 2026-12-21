@@ -65,6 +65,28 @@ public class Library {
     }
 
     //מתודה שמקבלת שם של סופר ומחזירה את רשימת הספרים של הספרים שכתב הסופר
+   public Book [] booksByAuthor(String author){
+        int count = 0;
+       for (int i = 0; i < this.books.length; i++) {
+           if (this.books[i]!=null){
+               if (this.books[i].getAuthor().equals(author)){
+                   count++;
+               }
+           }
+       }
+       Book [] authorBooks = new Book[count];
+       int index = 0;
+       for (int i = 0; i < this.books.length; i++) {
+           if (this.books[i]!=null){
+               if (this.books[i].getAuthor().equals(author)){
+                  authorBooks[index] = this.books[i];
+                  index++;
+               }
+           }
+       }
+       return authorBooks;
+   }
+
 
    public String toString(){
         return "name: " + name + " ,amount of books: " + this.books.length;
