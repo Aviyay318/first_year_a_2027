@@ -22,7 +22,21 @@ String mostExpensiveCityDelivery=null;
 }
 
 public String[] namesClientsWithExpensiveDelivery(int price){
-
+return null;
+    }
+    //פונקציה שמקבלת שם של עיר ומחזירה כמה משלוחים יש לאותה עיר
+    public int getAmountOfCityDelivery(String cityName){
+    int count = 0;
+        for (int i = 0; i < this.orders.length; i++) {
+            String currentCityName = this.orders[i].getCityName();
+            if (currentCityName.equals(cityName)){
+                count++;
+            }
+        }
+        return count;
     }
 
+
+    //פונקציה שמחשבת עלות משלוח
+    //פונקציה שמחשבת עלות משלוח
 }
