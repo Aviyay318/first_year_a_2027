@@ -6,6 +6,14 @@ public class Order {
   private int deliveryDate;
 
 
+  public String getInitials(){
+      String [] fullName = this.clientName.split(" ");
+      String initials = "";
+      initials+=fullName[0].charAt(0);
+      initials+=fullName[1].charAt(0);
+      return initials;
+  }
+
 public String getCityName(){
     //כתובת ההזמנה מגיעה כמחרוזת, במבנה הבא: {שם רחוב} {מספר בית}, {שם עיר}.
     int index = this.addressDelivery.indexOf(",");
@@ -17,4 +25,9 @@ public String getCityName(){
 //       String [] addressArr = this.addressDelivery.split(",");
 //       return addressArr[1];
 //    }
+
+
+    public int getDeliveryTime(){
+    return this.deliveryDate - this.orderDate;
+    }
 }
